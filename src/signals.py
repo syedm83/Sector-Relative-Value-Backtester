@@ -6,7 +6,7 @@ ret = px.pct_change().dropna()
 spy = ret["SPY"]
 sectors = ret.drop(columns="SPY")
 
-#first, check betas from 60 days while skipping current day
+#first, check betas from 60 days while skipping current day so we use 'yesterday's' beta values
 beta = sectors.rolling(60).cov(spy).div(spy.rolling(60).var(), axis=0).shift(1)
 
 #unexplained move = actual - expected
